@@ -51,10 +51,21 @@ Frontmatter bắt buộc:
 - Slug = tên file, phải duy nhất toàn site. URL bài: `/bai/lop-N/chu-de/slug/`.
 - Component MDX được truyền qua `<Content components={...}>` trong `src/pages/bai/[...id].astro`,
   bài viết KHÔNG cần import. Thêm component mới thì đăng ký ở đó.
-- Solution/Hint: wrapper Astro bọc island Preact `Toggle` (client:visible); nội dung render sẵn lúc build.
-- Quiz: `<Quiz question="..." options={["$...$", ...]} answer={0}>giải thích</Quiz>`.
-  `answer` đánh số từ 0. LaTeX trong `options={[...]}` là chuỗi JS → gõ `\\dfrac`;
-  trong `question="..."` gõ `\dfrac` bình thường. Toán trong question/options render bằng KaTeX lúc build.
+- Khung Definition/Theorem/Example/Warning/Exercise dùng chung `Callout.astro` (màu + biểu tượng mỗi loại
+  khai báo ở đó). Đều nhận `title` tuỳ chọn: `<Theorem title="...">`.
+  Màu: Định nghĩa=indigo, Định lí=emerald, Ví dụ=sky, Lỗi sai=rose, Bài tập=slate, Gợi ý=amber, Trắc nghiệm=violet.
+- Hint/Solution: wrapper Astro bọc island Preact `Toggle` (client:idle), mặc định ẩn bằng `hidden` ngay trong HTML.
+  Dùng client:idle, KHÔNG dùng client:visible: với client:visible, cú chạm đầu tiên khi vừa cuộn tới bị mất (đã kiểm chứng).
+- Quiz (nhiều câu, chấm điểm ngay, giải thích từng câu), dữ liệu qua props:
+  ```mdx
+  <Quiz title="Kiểm tra nhanh" questions={[
+    { question: String.raw`Tính $\dfrac{1}{2}+\dfrac{1}{2}$`, options: ["$1$", "$2$"], answer: 0,
+      explanation: "Hai nửa ghép lại được **một**." },
+  ]} />
+  ```
+  `answer` đếm từ 0. Dùng `String.raw` cho chuỗi có `\` (nếu dùng "..." thường thì phải gõ `\\dfrac`).
+  question/options/explanation hỗ trợ `$...$`, `$$...$$`, `**đậm**`; KaTeX render lúc build (`src/lib/inlineMath.ts`).
+  Build vỡ nếu: không có câu nào, < 2 lựa chọn, lựa chọn trùng, answer ngoài phạm vi.
 - Tiến độ: localStorage key `toan-thcs:done` (mảng id bài).
 - Pagefind chỉ index `[data-pagefind-body]` (thân bài học); tìm kiếm chỉ chạy trên bản build, không chạy ở `astro dev`.
 - Sáng/tối: class `.dark` trên `<html>` (Tailwind `@custom-variant dark` trong global.css).

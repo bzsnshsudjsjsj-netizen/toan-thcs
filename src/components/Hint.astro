@@ -1,6 +1,13 @@
 ---
 import Toggle from './Toggle';
 ---
-<Toggle client:visible label="💡 Gợi ý">
-  <div class="prose dark:prose-invert prose-slate max-w-none rounded-md bg-yellow-50 dark:bg-yellow-950/40 p-3"><slot /></div>
+<Toggle
+  client:idle
+  label="💡 Xem gợi ý"
+  hideLabel="Ẩn gợi ý"
+  buttonClass="border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-600 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/50"
+>
+  <div class="prose prose-slate max-w-none rounded-md border border-dashed border-amber-400 bg-amber-50 p-3 dark:prose-invert dark:border-amber-700 dark:bg-amber-950/30 prose-p:my-1">
+    <slot />
+  </div>
 </Toggle>

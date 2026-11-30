@@ -51,6 +51,23 @@ $$\frac{-2}{5}; \quad \frac{4}{0}; \quad \frac{0}{-3}; \quad \frac{1{,}5}{2}$$
 </Solution>
 </Exercise>
 
-<Quiz question="Phân số $\dfrac{-7}{9}$ có tử số là bao nhiêu?" options={["$9$", "$-7$", "$7$", "$-9$"]} answer={1}>
-Tử số là số viết **phía trên** gạch ngang, ở đây là $-7$.
-</Quiz>
+<Quiz title="Kiểm tra nhanh" questions={[
+  {
+    question: String.raw`Phân số $\dfrac{-7}{9}$ có tử số là bao nhiêu?`,
+    options: ["$9$", "$-7$", "$7$", "$-9$"],
+    answer: 1,
+    explanation: "Tử số là số viết **phía trên** gạch ngang, ở đây là $-7$.",
+  },
+  {
+    question: "Cách viết nào **không** phải là phân số?",
+    options: [String.raw`$\dfrac{0}{5}$`, String.raw`$\dfrac{-3}{-4}$`, String.raw`$\dfrac{5}{0}$`, String.raw`$\dfrac{2}{7}$`],
+    answer: 2,
+    explanation: String.raw`$\dfrac{5}{0}$ có mẫu số bằng $0$, mà mẫu số phải khác $0$. Còn $\dfrac{0}{5}$ vẫn là phân số vì tử số được phép bằng $0$.`,
+  },
+  {
+    question: "Viết kết quả phép chia $(-5) : 8$ dưới dạng phân số.",
+    options: [String.raw`$\dfrac{8}{-5}$`, String.raw`$\dfrac{-5}{8}$`, String.raw`$\dfrac{5}{8}$`, String.raw`$\dfrac{-8}{5}$`],
+    answer: 1,
+    explanation: String.raw`Số bị chia làm tử, số chia làm mẫu: $(-5) : 8 = \dfrac{-5}{8}$.`,
+  },
+]} />

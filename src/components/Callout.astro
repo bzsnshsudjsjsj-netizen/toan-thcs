@@ -1,0 +1,24 @@
+---
+/**
+ * Khung nội dung dùng chung cho Definition/Theorem/Example/Warning/Exercise.
+ * Mỗi loại một màu + biểu tượng riêng. Class viết đầy đủ để Tailwind quét được.
+ */
+const STYLES = {
+  definition: { label: 'Định nghĩa', icon: '📘', box: 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40', head: 'text-indigo-800 dark:text-indigo-200' },
+  theorem:    { label: 'Định lí',    icon: '📐', box: 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40', head: 'text-emerald-800 dark:text-emerald-200' },
+  example:    { label: 'Ví dụ',      icon: '🔍', box: 'border-sky-500 bg-sky-50 dark:bg-sky-950/40', head: 'text-sky-800 dark:text-sky-200' },
+  warning:    { label: 'Lỗi sai thường gặp', icon: '⚠️', box: 'border-rose-500 bg-rose-50 dark:bg-rose-950/40', head: 'text-rose-800 dark:text-rose-200' },
+  exercise:   { label: 'Bài tập',    icon: '✏️', box: 'border-slate-500 bg-slate-50 dark:border-slate-400 dark:bg-slate-900', head: 'text-slate-700 dark:text-slate-200' },
+} as const;
+
+interface Props { kind: keyof typeof STYLES; title?: string }
+const { kind, title } = Astro.props;
+const s = STYLES[kind];
+---
+<section class={`not-prose my-5 rounded-lg border-l-4 p-4 ${s.box}`} data-callout={kind}>
+  <p class={`mb-2 flex items-start gap-1.5 text-sm font-bold ${s.head}`}>
+    <span aria-hidden="true">{s.icon}</span>
+    <span><span class="uppercase tracking-wide">{s.label}</span>{title && <span class="font-semibold normal-case">: {title}</span>}</span>
+  </p>
+  <div class="prose prose-slate max-w-none dark:prose-invert prose-p:my-2 prose-ul:my-2"><slot /></div>
+</section>

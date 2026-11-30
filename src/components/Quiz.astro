@@ -1,23 +1,41 @@
 ---
 /**
- * <Quiz question="..." options={["$1$", "$2$"]} answer={0}> giải thích (MDX, có LaTeX) </Quiz>
- * answer: chỉ số đáp án đúng, bắt đầu từ 0.
+ * Trắc nghiệm nhiều câu, dữ liệu qua props:
+ *
+ * <Quiz title="Kiểm tra nhanh" questions={[
+ *   { question: "...", options: ["...", "..."], answer: 0, explanation: "..." },
+ * ]} />
+ *
+ * - answer: chỉ số đáp án đúng, đếm từ 0.
+ * - question/options/explanation hỗ trợ $...$, $$...$$ và **đậm**; render KaTeX lúc build.
+ * - Trong chuỗi JS phải gõ "\\dfrac" — hoặc dùng String.raw`$\dfrac{1}{2}$` cho đỡ rối.
  */
-import QuizIsland from './QuizIsland';
+import QuizIsland, { type QuizItem } from './QuizIsland';
 import { renderInlineMath } from '../lib/inlineMath';
-interface Props { question: string; options: string[]; answer: number }
-const { question, options, answer } = Astro.props;
-if (!Number.isInteger(answer) || answer < 0 || answer >= options.length)
-  throw new Error(`Quiz "${question}": answer=${answer} nằm ngoài danh sách ${options.length} lựa chọn`);
+
+interface Question { question: string; options: string[]; answer: number; explanation?: string }
+interface Props { title?: string; questions: Question[] }
+const { title = 'Trắc nghiệm', questions } = Astro.props;
+
+// Kiểm tra dữ liệu lúc build — sai là vỡ build, không để học sinh gặp câu hỏi hỏng.
+if (!Array.isArray(questions) || questions.length === 0)
+  throw new Error('<Quiz>: cần ít nhất 1 câu trong `questions`');
+questions.forEach((q, i) => {
+  const where = `<Quiz> câu ${i + 1}`;
+  if (!q.question?.trim()) throw new Error(`${where}: thiếu question`);
+  if (!Array.isArray(q.options) || q.options.length < 2) throw new Error(`${where}: cần ít nhất 2 lựa chọn`);
+  if (new Set(q.options).size !== q.options.length) throw new Error(`${where}: có lựa chọn bị trùng`);
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length)
+    throw new Error(`${where}: answer=${q.answer} nằm ngoài ${q.options.length} lựa chọn (đếm từ 0)`);
+});
+
+const items: QuizItem[] = questions.map((q) => ({
+  q: renderInlineMath(q.question),
+  opts: q.options.map(renderInlineMath),
+  ans: q.answer,
+  exp: q.explanation ? renderInlineMath(q.explanation) : '',
+}));
 ---
-<section class="not-prose my-5 rounded-lg border-l-4 border-violet-500 bg-violet-50 dark:bg-violet-950/40 p-4">
-  <p class="mb-2 text-sm font-bold uppercase tracking-wide">Trắc nghiệm nhanh</p>
-  <QuizIsland
-    client:visible
-    questionHtml={renderInlineMath(question)}
-    optionsHtml={options.map(renderInlineMath)}
-    answer={answer}
-  >
-    <div class="prose dark:prose-invert prose-slate max-w-none text-sm"><slot /></div>
-  </QuizIsland>
+<section class="not-prose my-6 rounded-lg border-l-4 border-violet-500 bg-violet-50 p-4 dark:bg-violet-950/40" data-callout="quiz">
+  <QuizIsland client:idle title={title} items={items} />
 </section>

@@ -52,6 +52,23 @@ Vậy $x = 3$.
 </Solution>
 </Exercise>
 
-<Quiz question="Phân số nào bằng $\dfrac{-3}{5}$?" options={["$\\dfrac{6}{-10}$", "$\\dfrac{-6}{-10}$", "$\\dfrac{3}{5}$", "$\\dfrac{-3}{10}$"]} answer={0}>
-Nhân chéo: $(-3) \cdot (-10) = 30$ và $5 \cdot 6 = 30$. Hai tích bằng nhau nên $\dfrac{6}{-10} = \dfrac{-3}{5}$.
-</Quiz>
+<Quiz title="Kiểm tra nhanh" questions={[
+  {
+    question: String.raw`Phân số nào bằng $\dfrac{-3}{5}$?`,
+    options: [String.raw`$\dfrac{6}{-10}$`, String.raw`$\dfrac{-6}{-10}$`, String.raw`$\dfrac{3}{5}$`, String.raw`$\dfrac{-3}{10}$`],
+    answer: 0,
+    explanation: String.raw`Nhân chéo: $(-3) \cdot (-10) = 30$ và $5 \cdot 6 = 30$. Hai tích bằng nhau nên $\dfrac{6}{-10} = \dfrac{-3}{5}$.`,
+  },
+  {
+    question: String.raw`Tìm số nguyên $x$, biết $\dfrac{x}{3} = \dfrac{10}{6}$.`,
+    options: ["$x = 5$", "$x = 2$", "$x = 20$", "$x = 3$"],
+    answer: 0,
+    explanation: String.raw`Nhân chéo: $6x = 3 \cdot 10 = 30$, nên $x = 30 : 6 = 5$.`,
+  },
+  {
+    question: "Khẳng định nào **đúng**?",
+    options: [String.raw`$\dfrac{1}{2} = \dfrac{2}{3}$`, String.raw`$\dfrac{2}{5} = \dfrac{4}{10}$`, String.raw`$\dfrac{3}{4} = \dfrac{4}{5}$`, String.raw`$\dfrac{-1}{3} = \dfrac{1}{3}$`],
+    answer: 1,
+    explanation: String.raw`$2 \cdot 10 = 20$ và $5 \cdot 4 = 20$, hai tích bằng nhau. Các câu còn lại nhân chéo đều ra hai tích khác nhau.`,
+  },
+]} />

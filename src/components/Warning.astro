@@ -1,8 +1,5 @@
 ---
+import Callout from './Callout.astro';
 interface Props { title?: string }
-const { title } = Astro.props;
 ---
-<section class="not-prose my-5 rounded-lg border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/40 p-4">
-  <p class="mb-1 text-sm font-bold uppercase tracking-wide">⚠ Lỗi sai thường gặp{title && `: ${title}`}</p>
-  <div class="prose dark:prose-invert prose-slate max-w-none"><slot /></div>
-</section>
+<Callout kind="warning" title={Astro.props.title}><slot /></Callout>
