@@ -26,7 +26,7 @@ const components = { Definition, Theorem, Example, Exercise, Solution, Hint, War
 ---
 <BaseLayout title={lesson.data.title} description={lesson.data.summary}>
   <article data-pagefind-body>
-    <p class="text-sm text-slate-500">
+    <p class="text-sm text-slate-500 dark:text-slate-400">
       <a href={`/lop/${lesson.data.grade}/`} class="hover:underline">Lớp {lesson.data.grade}</a> · {TOPIC_LABEL[lesson.data.topic]}
     </p>
     <h1 class="mt-1 text-2xl font-bold">{lesson.data.title}</h1>
@@ -34,23 +34,23 @@ const components = { Definition, Theorem, Example, Exercise, Solution, Hint, War
       <LevelBadge level={lesson.data.level} /><ReviewBadge reviewed={lesson.data.reviewed} />
     </div>
     {!lesson.data.reviewed && (
-      <p class="mt-3 rounded-md bg-amber-50 p-3 text-sm text-amber-900" data-pagefind-ignore>
+      <p class="mt-3 rounded-md bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200" data-pagefind-ignore>
         Bài này đang chờ duyệt. Nếu em thấy chỗ nào sai, hãy báo lại cho thầy cô nhé.
       </p>
     )}
     {prereqs.length > 0 && (
-      <div class="mt-4 rounded-md border border-slate-200 p-3 text-sm" data-pagefind-ignore>
+      <div class="mt-4 rounded-md border border-slate-200 dark:border-slate-700 p-3 text-sm" data-pagefind-ignore>
         <p class="font-medium">Em cần nắm trước:</p>
         <ul class="mt-1 list-disc pl-5">
-          {prereqs.map((p) => p && <li><a href={urlOf(p)} class="text-indigo-700 hover:underline">{p.data.title}</a></li>)}
+          {prereqs.map((p) => p && <li><a href={urlOf(p)} class="text-indigo-700 dark:text-indigo-300 hover:underline">{p.data.title}</a></li>)}
         </ul>
       </div>
     )}
-    <div class="prose prose-slate mt-6 max-w-none">
+    <div class="prose dark:prose-invert prose-slate mt-6 max-w-none">
       <Content components={components} />
     </div>
   </article>
-  <div class="mt-8 border-t border-slate-200 pt-4">
+  <div class="mt-8 border-t border-slate-200 dark:border-slate-700 pt-4">
     <MarkDone client:idle id={lesson.id} />
   </div>
 </BaseLayout>

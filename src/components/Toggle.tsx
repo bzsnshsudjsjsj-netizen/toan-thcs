@@ -10,7 +10,7 @@ export default function Toggle(props: { label: string; children?: ComponentChild
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+        class="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
       >
         {open ? 'Ẩn' : props.label}
       </button>

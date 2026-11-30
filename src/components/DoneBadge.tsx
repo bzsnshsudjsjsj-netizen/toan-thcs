@@ -6,5 +6,5 @@ export default function DoneBadge({ id }: { id: string }) {
   useEffect(() => {
     try { setDone(JSON.parse(localStorage.getItem('toan-thcs:done') || '[]').includes(id)); } catch {}
   }, [id]);
-  return done ? <span class="text-emerald-600" title="Đã học">✓</span> : null;
+  return done ? <span class="text-emerald-600 dark:text-emerald-300" title="Đã học">✓</span> : null;
 }

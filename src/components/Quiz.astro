@@ -10,7 +10,7 @@ const { question, options, answer } = Astro.props;
 if (!Number.isInteger(answer) || answer < 0 || answer >= options.length)
   throw new Error(`Quiz "${question}": answer=${answer} nằm ngoài danh sách ${options.length} lựa chọn`);
 ---
-<section class="not-prose my-5 rounded-lg border-l-4 border-violet-500 bg-violet-50 p-4">
+<section class="not-prose my-5 rounded-lg border-l-4 border-violet-500 bg-violet-50 dark:bg-violet-950/40 p-4">
   <p class="mb-2 text-sm font-bold uppercase tracking-wide">Trắc nghiệm nhanh</p>
   <QuizIsland
     client:visible
@@ -18,6 +18,6 @@ if (!Number.isInteger(answer) || answer < 0 || answer >= options.length)
     optionsHtml={options.map(renderInlineMath)}
     answer={answer}
   >
-    <div class="prose prose-slate max-w-none text-sm"><slot /></div>
+    <div class="prose dark:prose-invert prose-slate max-w-none text-sm"><slot /></div>
   </QuizIsland>
 </section>

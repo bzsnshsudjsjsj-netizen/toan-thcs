@@ -15,19 +15,19 @@ const topics = Object.keys(TOPIC_LABEL) as (keyof typeof TOPIC_LABEL)[];
 ---
 <BaseLayout title={`Lớp ${grade}`}>
   <h1 class="text-2xl font-bold">Toán lớp {grade}</h1>
-  {lessons.length === 0 && <p class="mt-4 text-slate-500">Chưa có bài nào. Đang soạn — kiên nhẫn là một đức tính toán học.</p>}
+  {lessons.length === 0 && <p class="mt-4 text-slate-500 dark:text-slate-400">Chưa có bài nào. Đang soạn — kiên nhẫn là một đức tính toán học.</p>}
   {topics.map((t) => {
     const items = lessons.filter((l) => l.data.topic === t);
     return items.length > 0 && (
       <section class="mt-6">
         <h2 class="text-lg font-semibold">{TOPIC_LABEL[t]}</h2>
-        <ul class="mt-2 divide-y divide-slate-100">
+        <ul class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
           {items.map((l) => (
             <li class="py-3">
-              <a href={urlOf(l)} class="font-medium text-indigo-700 hover:underline">{l.data.title}</a>
+              <a href={urlOf(l)} class="font-medium text-indigo-700 dark:text-indigo-300 hover:underline">{l.data.title}</a>
               <DoneBadge client:idle id={l.id} />
               <div class="mt-1 flex flex-wrap gap-2"><LevelBadge level={l.data.level} /><ReviewBadge reviewed={l.data.reviewed} /></div>
-              <p class="mt-1 text-sm text-slate-600">{l.data.summary}</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{l.data.summary}</p>
             </li>
           ))}
         </ul>

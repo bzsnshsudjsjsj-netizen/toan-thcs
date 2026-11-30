@@ -1,6 +1,8 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 interface Props { title: string; description?: string }
 const { title, description = 'Học toán THCS lớp 6–9 theo chương trình GDPT 2018.' } = Astro.props;
 ---
@@ -10,20 +12,25 @@ const { title, description = 'Học toán THCS lớp 6–9 theo chương trình 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
     <title>{title} · Toán THCS</title>
+    <!-- Đặt theme TRƯỚC khi vẽ trang để không nháy trắng ở chế độ tối -->
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('toan-thcs:theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
   </head>
-  <body class="min-h-screen">
-    <header class="border-b border-slate-200">
-      <nav class="mx-auto flex max-w-3xl items-center gap-4 px-4 py-3 text-sm">
-        <a href="/" class="font-bold text-indigo-700">Toán THCS</a>
-        <div class="flex gap-3 overflow-x-auto">
-          {[6, 7, 8, 9].map((g) => <a href={`/lop/${g}/`} class="whitespace-nowrap hover:text-indigo-700">Lớp {g}</a>)}
-        </div>
-        <a href="/tim-kiem/" class="ml-auto hover:text-indigo-700">Tìm kiếm</a>
-      </nav>
-    </header>
-    <main class="mx-auto max-w-3xl px-4 py-6">
+  <body class="flex min-h-screen flex-col">
+    <SiteHeader />
+    <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>

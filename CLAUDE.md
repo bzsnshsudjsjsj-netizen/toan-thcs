@@ -57,3 +57,8 @@ Frontmatter bắt buộc:
   trong `question="..."` gõ `\dfrac` bình thường. Toán trong question/options render bằng KaTeX lúc build.
 - Tiến độ: localStorage key `toan-thcs:done` (mảng id bài).
 - Pagefind chỉ index `[data-pagefind-body]` (thân bài học); tìm kiếm chỉ chạy trên bản build, không chạy ở `astro dev`.
+- Sáng/tối: class `.dark` trên `<html>` (Tailwind `@custom-variant dark` trong global.css).
+  Script inline trong `<head>` của BaseLayout đặt theme trước khi vẽ (chống nháy trắng);
+  localStorage key `toan-thcs:theme`, chưa chọn thì theo hệ điều hành. Nút: `ThemeToggle.tsx`.
+  Màu mới thêm vào component nhớ kèm biến thể `dark:` (nền `-50` → `dark:bg-*-950/40`, `prose` → `dark:prose-invert`).
+- Layout: `BaseLayout.astro` = `SiteHeader` + `<main>` + `SiteFooter`.

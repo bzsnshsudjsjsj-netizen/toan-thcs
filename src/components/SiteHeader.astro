@@ -1,0 +1,25 @@
+---
+import ThemeToggle from './ThemeToggle';
+import { GRADES } from '../lib/labels';
+const path = Astro.url.pathname;
+---
+<header class="border-b border-slate-200 dark:border-slate-800">
+  <nav class="mx-auto flex max-w-3xl items-center gap-2.5 px-4 py-2 text-sm">
+    <a href="/" class="shrink-0 font-bold text-indigo-700 dark:text-indigo-300">Toán THCS</a>
+    <div class="flex min-w-0 gap-2.5 overflow-x-auto">
+      {GRADES.map((g) => {
+        const active = path.startsWith(`/lop/${g}/`) || path.startsWith(`/bai/lop-${g}/`);
+        return (
+          <a href={`/lop/${g}/`} aria-current={active ? 'page' : undefined}
+             class:list={['whitespace-nowrap py-2 hover:text-indigo-700 dark:hover:text-indigo-300', active && 'font-semibold text-indigo-700 dark:text-indigo-300']}>
+            Lớp {g}
+          </a>
+        );
+      })}
+    </div>
+    <a href="/tim-kiem/" class="ml-auto shrink-0 py-2 hover:text-indigo-700 dark:hover:text-indigo-300" aria-label="Tìm kiếm">
+      <span class="hidden sm:inline">Tìm kiếm</span><span class="sm:hidden" aria-hidden="true">🔍</span>
+    </a>
+    <ThemeToggle client:load />
+  </nav>
+</header>

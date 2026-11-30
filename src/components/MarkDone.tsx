@@ -24,7 +24,7 @@ export default function MarkDone({ id }: { id: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={done}
-      class={`rounded-md px-4 py-2 text-sm font-medium ${done ? 'bg-emerald-600 text-white' : 'border border-slate-300 bg-white'}`}
+      class={`rounded-md px-4 py-2 text-sm font-medium ${done ? 'bg-emerald-600 text-white' : 'border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'}`}
     >
       {done ? '✓ Đã học xong' : 'Đánh dấu đã học'}
     </button>

@@ -2,7 +2,7 @@
 interface Props { title?: string }
 const { title } = Astro.props;
 ---
-<section class="not-prose my-5 rounded-lg border border-slate-300 p-4">
-  <p class="mb-1 text-sm font-bold uppercase tracking-wide text-slate-600">Bài tập{title && `: ${title}`}</p>
-  <div class="prose prose-slate max-w-none"><slot /></div>
+<section class="not-prose my-5 rounded-lg border border-slate-300 dark:border-slate-700 p-4">
+  <p class="mb-1 text-sm font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">Bài tập{title && `: ${title}`}</p>
+  <div class="prose dark:prose-invert prose-slate max-w-none"><slot /></div>
 </section>
