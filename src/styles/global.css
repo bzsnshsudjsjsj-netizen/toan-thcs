@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-white text-slate-800 antialiased; }
+
+/* Công thức khối dài: cuộn ngang trong khung, không làm vỡ trang ở 375px */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.katex { font-size: 1.05em; }

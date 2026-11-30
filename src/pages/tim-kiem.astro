@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Tìm kiếm">
+  <h1 class="mb-4 text-2xl font-bold">Tìm kiếm bài học</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Pagefind chỉ có sau `npm run build`; ở `astro dev` sẽ không có.
+      if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Nhập tên bài, khái niệm…' } });
+      else document.getElementById('search').textContent = 'Tìm kiếm chỉ hoạt động trên bản build (npm run build && npm run preview).';
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,6 @@
+---
+interface Props { reviewed: boolean }
+---
+{!Astro.props.reviewed && (
+  <span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" title="Nội dung chưa được người duyệt kiểm tra">Đang duyệt</span>
+)}

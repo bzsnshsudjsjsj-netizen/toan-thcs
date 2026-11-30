@@ -1,0 +1,8 @@
+---
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<section class="not-prose my-5 rounded-lg border-l-4 border-indigo-500 bg-indigo-50 p-4">
+  <p class="mb-1 text-sm font-bold uppercase tracking-wide">Định nghĩa{title && `: ${title}`}</p>
+  <div class="prose prose-slate max-w-none"><slot /></div>
+</section>
