@@ -15,8 +15,9 @@ interface Props { kind: keyof typeof STYLES; title?: string }
 const { kind, title } = Astro.props;
 const s = STYLES[kind];
 ---
-<section class={`not-prose my-5 rounded-lg border-l-4 p-4 ${s.box}`} data-callout={kind}>
-  <p class={`mb-2 flex items-start gap-1.5 text-sm font-bold ${s.head}`}>
+<section class={`my-5 rounded-lg border-l-4 p-4 ${s.box}`} data-callout={kind}>
+  {/* not-prose chỉ ở tiêu đề: đặt ở <section> sẽ tắt luôn định dạng list/bảng bên trong */}
+  <p class={`not-prose mb-2 flex items-start gap-1.5 text-sm font-bold ${s.head}`}>
     <span aria-hidden="true">{s.icon}</span>
     <span><span class="uppercase tracking-wide">{s.label}</span>{title && <span class="font-semibold normal-case">: {title}</span>}</span>
   </p>

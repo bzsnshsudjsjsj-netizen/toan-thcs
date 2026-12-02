@@ -24,6 +24,11 @@ export async function getLessons(): Promise<Lesson[]> {
       errors.push(`${l.id}: grade=${l.data.grade} nhưng nằm trong ${gradeDir}`);
     if (topicDir !== l.data.topic)
       errors.push(`${l.id}: topic=${l.data.topic} nhưng nằm trong ${topicDir}`);
+    // $$...$$ viết gọn trên MỘT dòng bị remark-math coi là công thức dòng (nhỏ, sai). Phải tách 3 dòng.
+    (l.body ?? '').split('\n').forEach((line, i) => {
+      if (/^\s*\$\$.+\$\$\s*$/.test(line))
+        errors.push(`${l.id} dòng ${i + 1} (tính từ sau frontmatter): công thức khối $$...$$ phải tách thành 3 dòng: "$$" / công thức / "$$"`);
+    });
     const s = slugOf(l);
     if (bySlug.has(s)) errors.push(`Trùng slug "${s}": ${bySlug.get(s)!.id} và ${l.id}`);
     bySlug.set(s, l);

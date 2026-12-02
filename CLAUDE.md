@@ -38,6 +38,19 @@ Frontmatter bắt buộc:
 - KHÔNG chép nguyên văn đề hoặc lời giải từ sách có bản quyền. Đề thi thật chỉ ghi nguồn (trường, năm).
 - Bài mới luôn đặt reviewed: false. Trang hiển thị nhãn "Đang duyệt" nếu false.
 
+## Cấu trúc một bài (khuôn: `lop-6/so-hoc/phan-so-co-ban.mdx`)
+Bài mới copy khung từ bài mẫu, giữ đúng thứ tự:
+1. `## Mục tiêu`: 3–5 gạch đầu dòng "Học xong bài này, em sẽ…"
+2. `## Khởi động`: một tình huống đời thường dẫn vào khái niệm.
+3. `## 1. …`, `## 2. …`: mỗi mục kiến thức theo nhịp Definition/Theorem → Example → Warning.
+   Ví dụ cấp mat-goc ghi rõ **Bước 1.**, **Bước 2.**… Có bước thử lại khi tìm ẩn.
+4. `## Luyện tập`: đúng 5 `<Exercise title="Bài N · Dễ|Trung bình|Khó">`, dễ → khó,
+   mỗi bài có `<Hint>` rồi `<Solution>`. Có ít nhất 1 bài toán có lời văn.
+5. `## Kiểm tra nhanh`: `<Quiz>` 5 câu. Phương án nhiễu lấy từ lỗi sai thật
+   (cộng vào tử và mẫu, quên đổi dấu, chưa tối giản…), giải thích nêu rõ cái bẫy.
+6. `## Ghi nhớ`: tóm tắt 4–6 gạch đầu dòng.
+Mọi đáp số phải kiểm tra lại bằng máy (Python `fractions`) trước khi commit.
+
 ## Quy tắc code
 - Component đặt trong src/components/, mỗi component một file.
 - Mobile-first, kiểm tra ở chiều rộng 375px.
@@ -66,6 +79,12 @@ Frontmatter bắt buộc:
   `answer` đếm từ 0. Dùng `String.raw` cho chuỗi có `\` (nếu dùng "..." thường thì phải gõ `\\dfrac`).
   question/options/explanation hỗ trợ `$...$`, `$$...$$`, `**đậm**`; KaTeX render lúc build (`src/lib/inlineMath.ts`).
   Build vỡ nếu: không có câu nào, < 2 lựa chọn, lựa chọn trùng, answer ngoài phạm vi.
+- KaTeX: chỉ được tồn tại MỘT phiên bản (`overrides.katex` trong package.json). Hai bản lệch nhau
+  làm CSS không khớp HTML → `\neq` hiện thành "/=" (đã từng bị).
+- Công thức khối PHẢI tách 3 dòng (`$$` / công thức / `$$`). Viết `$$...$$` trên một dòng thì remark-math
+  coi là công thức dòng; `getLessons()` sẽ làm build vỡ nếu gặp.
+- Không đặt chữ tiếng Việt có dấu trong `\text{}`: KaTeX không có số đo cho ký tự đó (cảnh báo khi build). Viết chữ ra ngoài công thức.
+- Không đặt `not-prose` lên khung bao nội dung MDX: nó tắt định dạng list/bảng của MỌI phần tử con, kể cả khi con có lại `prose`.
 - Tiến độ: localStorage key `toan-thcs:done` (mảng id bài).
 - Pagefind chỉ index `[data-pagefind-body]` (thân bài học); tìm kiếm chỉ chạy trên bản build, không chạy ở `astro dev`.
 - Sáng/tối: class `.dark` trên `<html>` (Tailwind `@custom-variant dark` trong global.css).

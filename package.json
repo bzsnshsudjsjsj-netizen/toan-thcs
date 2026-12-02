@@ -24,5 +24,8 @@
   },
   "devDependencies": {
     "pagefind": "^1.6.0"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }

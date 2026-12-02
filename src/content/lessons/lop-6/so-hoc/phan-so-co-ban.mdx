@@ -1,0 +1,351 @@
+---
+title: "Phân số: khái niệm, phân số bằng nhau và rút gọn"
+grade: 6
+topic: "so-hoc"
+level: "mat-goc"
+order: 1
+prerequisites: []
+summary: "Phân số là gì, cách kiểm tra hai phân số bằng nhau, tính chất cơ bản của phân số và cách rút gọn phân số về tối giản."
+reviewed: false
+---
+
+{/*
+  BÀI MẪU — khuôn cho mọi bài sau. Thứ tự các phần:
+  Mục tiêu → Khởi động → Kiến thức (mỗi mục: Definition/Theorem → Example → Warning)
+  → Luyện tập (5 bài, dễ → khó, mỗi bài có Hint + Solution) → Quiz → Ghi nhớ.
+*/}
+
+## Mục tiêu
+
+Học xong bài này, em sẽ:
+
+- Hiểu phân số là gì, chỉ ra được tử số và mẫu số.
+- Viết được phép chia hai số nguyên dưới dạng phân số.
+- Kiểm tra được hai phân số có bằng nhau hay không.
+- Dùng tính chất cơ bản để tạo ra phân số bằng nhau và rút gọn phân số.
+
+## Khởi động
+
+Mẹ cắt một cái bánh thành $4$ phần bằng nhau, em ăn $3$ phần. Em đã ăn bao nhiêu cái bánh?
+
+Em ăn chưa hết một cái bánh, nên không thể trả lời bằng một số nguyên như $0$ hay $1$.
+Ta nói em đã ăn $\dfrac{3}{4}$ cái bánh, đọc là "ba phần tư". Con số $\dfrac{3}{4}$ đó là một **phân số**.
+
+## 1. Phân số là gì?
+
+<Definition title="Phân số">
+Với $a$ và $b$ là các số nguyên, $b \neq 0$, ta gọi $\dfrac{a}{b}$ là một **phân số**.
+
+- $a$ là **tử số** (gọi tắt là tử), viết phía trên gạch ngang.
+- $b$ là **mẫu số** (gọi tắt là mẫu), viết phía dưới gạch ngang.
+
+Phân số $\dfrac{a}{b}$ đọc là "$a$ phần $b$".
+</Definition>
+
+<Example title="Đọc phân số, chỉ ra tử và mẫu">
+| Phân số | Cách đọc | Tử số | Mẫu số |
+| :-: | :-- | :-: | :-: |
+| $\dfrac{3}{4}$ | ba phần bốn (ba phần tư) | $3$ | $4$ |
+| $\dfrac{-2}{5}$ | âm hai phần năm | $-2$ | $5$ |
+| $\dfrac{7}{-3}$ | bảy phần âm ba | $7$ | $-3$ |
+| $\dfrac{0}{6}$ | không phần sáu | $0$ | $6$ |
+</Example>
+
+<Warning>
+**Mẫu số không được bằng $0$**, vì không có phép chia cho $0$. Ví dụ $\dfrac{5}{0}$ **không phải** là phân số.
+
+Nhưng **tử số được phép bằng $0$**: $\dfrac{0}{6}$ là phân số và $\dfrac{0}{6} = 0$.
+</Warning>
+
+### Phân số và phép chia
+
+Phân số chính là cách viết khác của phép chia: **tử là số bị chia, mẫu là số chia**.
+
+$$
+a : b = \frac{a}{b} \qquad (b \neq 0)
+$$
+
+Đặc biệt, mọi số nguyên $a$ đều viết được thành phân số có mẫu bằng $1$: $\;a = \dfrac{a}{1}$.
+
+<Example title="Viết phép chia thành phân số">
+- $(-4) : 7 = \dfrac{-4}{7}$. Số bị chia $-4$ làm tử, số chia $7$ làm mẫu.
+- $9 : (-2) = \dfrac{9}{-2}$.
+- Số nguyên $5$ viết thành phân số: $5 = \dfrac{5}{1}$.
+</Example>
+
+## 2. Hai phân số bằng nhau
+
+<Definition title="Hai phân số bằng nhau">
+Hai phân số $\dfrac{a}{b}$ và $\dfrac{c}{d}$ **bằng nhau** nếu $a \cdot d = b \cdot c$.
+</Definition>
+
+Cách nhớ: nhân **chéo** theo hình chữ X, tức là tử phân số này nhân với mẫu phân số kia, rồi so sánh hai tích.
+
+<Example title="Kiểm tra hai phân số bằng nhau">
+**a)** $\dfrac{-2}{3}$ và $\dfrac{4}{-6}$
+
+- **Bước 1.** Tử phân số thứ nhất nhân mẫu phân số thứ hai: $(-2) \cdot (-6) = 12$.
+- **Bước 2.** Mẫu phân số thứ nhất nhân tử phân số thứ hai: $3 \cdot 4 = 12$.
+- **Bước 3.** Hai tích bằng nhau ($12 = 12$), nên $\dfrac{-2}{3} = \dfrac{4}{-6}$.
+
+**b)** $\dfrac{1}{2}$ và $\dfrac{3}{5}$
+
+- **Bước 1.** $1 \cdot 5 = 5$.
+- **Bước 2.** $2 \cdot 3 = 6$.
+- **Bước 3.** $5 \neq 6$, nên $\dfrac{1}{2} \neq \dfrac{3}{5}$.
+</Example>
+
+<Warning>
+Nhân chéo là nhân **tử với mẫu**, không phải tử với tử. So sánh $1 \cdot 3$ với $2 \cdot 5$ cho $\dfrac{1}{2}$ và $\dfrac{3}{5}$ là **sai cách**.
+</Warning>
+
+## 3. Tính chất cơ bản của phân số
+
+<Theorem title="Tính chất cơ bản của phân số">
+**a)** Nhân cả tử và mẫu với cùng một số nguyên khác $0$, ta được phân số bằng phân số đã cho:
+
+$$
+\frac{a}{b} = \frac{a \cdot m}{b \cdot m} \qquad (m \in \mathbb{Z},\ m \neq 0)
+$$
+
+**b)** Chia cả tử và mẫu cho cùng một ước chung của chúng, ta được phân số bằng phân số đã cho:
+
+$$
+\frac{a}{b} = \frac{a : n}{b : n}
+$$
+
+với $n$ là một ước chung của $a$ và $b$.
+</Theorem>
+
+<Example title="Tạo phân số bằng phân số đã cho">
+**a)** Viết phân số bằng $\dfrac{2}{3}$ có mẫu là $12$.
+
+- **Bước 1.** Mẫu cũ là $3$, mẫu mới là $12$. Ta cần nhân $3$ với $12 : 3 = 4$.
+- **Bước 2.** Nhân **cả tử và mẫu** với $4$: $\dfrac{2}{3} = \dfrac{2 \cdot 4}{3 \cdot 4} = \dfrac{8}{12}$.
+
+**b)** Viết $\dfrac{3}{-5}$ thành phân số có mẫu dương.
+
+- Nhân cả tử và mẫu với $-1$: $\dfrac{3}{-5} = \dfrac{3 \cdot (-1)}{(-5) \cdot (-1)} = \dfrac{-3}{5}$.
+</Example>
+
+Từ ví dụ b), em nhớ: **mọi phân số đều viết được thành phân số có mẫu dương**, chỉ cần đổi dấu cả tử và mẫu.
+
+<Warning>
+**Cộng** hay **trừ** cùng một số vào tử và mẫu thì **không** được phân số bằng nó.
+
+Ví dụ: cộng $1$ vào cả tử và mẫu của $\dfrac{1}{2}$ được $\dfrac{2}{3}$.
+Nhưng $1 \cdot 3 = 3$ còn $2 \cdot 2 = 4$, mà $3 \neq 4$, nên $\dfrac{1}{2} \neq \dfrac{2}{3}$.
+
+Chỉ có **nhân** hoặc **chia** cả tử và mẫu cho cùng một số mới giữ nguyên giá trị phân số.
+</Warning>
+
+## 4. Rút gọn phân số
+
+<Definition title="Rút gọn phân số, phân số tối giản">
+- **Rút gọn** một phân số là chia cả tử và mẫu cho một ước chung khác $1$ và $-1$ của chúng.
+- Phân số **tối giản** là phân số mà tử và mẫu chỉ có ước chung là $1$ và $-1$. Phân số tối giản không rút gọn được nữa.
+</Definition>
+
+<Example title="Rút gọn 18/24 về phân số tối giản">
+**Cách 1: Rút gọn từng bước** (dễ làm, không cần tìm ƯCLN)
+
+- **Bước 1.** $18$ và $24$ đều chia hết cho $2$: $\dfrac{18}{24} = \dfrac{18 : 2}{24 : 2} = \dfrac{9}{12}$.
+- **Bước 2.** $9$ và $12$ đều chia hết cho $3$: $\dfrac{9}{12} = \dfrac{9 : 3}{12 : 3} = \dfrac{3}{4}$.
+- **Bước 3.** $3$ và $4$ chỉ có ước chung là $1$ và $-1$, nên $\dfrac{3}{4}$ đã tối giản. Dừng lại.
+
+**Cách 2: Chia một lần cho ƯCLN** (nhanh hơn)
+
+- **Bước 1.** Tìm ƯCLN: $18 = 2 \cdot 3^2$, $24 = 2^3 \cdot 3$, nên $\text{ƯCLN}(18, 24) = 2 \cdot 3 = 6$.
+- **Bước 2.** Chia cả tử và mẫu cho $6$: $\dfrac{18}{24} = \dfrac{18 : 6}{24 : 6} = \dfrac{3}{4}$.
+
+Hai cách cho cùng kết quả: $\dfrac{18}{24} = \dfrac{3}{4}$.
+</Example>
+
+<Example title="Rút gọn phân số có số âm">
+Rút gọn $\dfrac{-20}{35}$.
+
+- **Bước 1.** Bỏ dấu, tìm ƯCLN của $20$ và $35$: $20 = 2^2 \cdot 5$, $35 = 5 \cdot 7$, nên $\text{ƯCLN}(20, 35) = 5$.
+- **Bước 2.** Chia cả tử và mẫu cho $5$: $\dfrac{-20}{35} = \dfrac{(-20) : 5}{35 : 5} = \dfrac{-4}{7}$.
+- **Bước 3.** $4$ và $7$ chỉ có ước chung là $1$, nên $\dfrac{-4}{7}$ là phân số tối giản.
+</Example>
+
+<Warning>
+Không được "gạch" một **số hạng** giống nhau ở tử và mẫu. Ví dụ:
+
+$$
+\frac{2 + 6}{2 + 8} \neq \frac{6}{8}
+$$
+
+Đúng là phải **tính tử và mẫu trước**: $\dfrac{2 + 6}{2 + 8} = \dfrac{8}{10} = \dfrac{4}{5}$. Còn $\dfrac{6}{8} = \dfrac{3}{4}$, khác $\dfrac{4}{5}$.
+
+Chỉ được chia **cả tử và cả mẫu** cho cùng một số.
+</Warning>
+
+## 5. Luyện tập
+
+<Exercise title="Bài 1 · Dễ">
+Viết các phép chia sau dưới dạng phân số và chỉ ra tử số, mẫu số.
+
+**a)** $3 : 8$  **b)** $(-5) : 9$  **c)** $0 : (-4)$  **d)** Số nguyên $-7$ (viết thành phân số có mẫu $1$)
+
+<Hint>
+Tử là số bị chia (số đứng trước dấu $:$), mẫu là số chia (số đứng sau dấu $:$).
+</Hint>
+
+<Solution>
+**a)** $3 : 8 = \dfrac{3}{8}$. Tử số $3$, mẫu số $8$.
+
+**b)** $(-5) : 9 = \dfrac{-5}{9}$. Tử số $-5$, mẫu số $9$.
+
+**c)** $0 : (-4) = \dfrac{0}{-4}$. Tử số $0$, mẫu số $-4$. Đây vẫn là phân số vì mẫu khác $0$.
+
+**d)** $-7 = \dfrac{-7}{1}$. Tử số $-7$, mẫu số $1$.
+</Solution>
+</Exercise>
+
+<Exercise title="Bài 2 · Dễ">
+Các cặp phân số sau có bằng nhau không? Vì sao?
+
+**a)** $\dfrac{3}{4}$ và $\dfrac{9}{12}$  **b)** $\dfrac{-2}{5}$ và $\dfrac{4}{-10}$  **c)** $\dfrac{2}{3}$ và $\dfrac{3}{4}$
+
+<Hint>
+Nhân chéo: tử phân số này nhân với mẫu phân số kia. Hai tích bằng nhau thì hai phân số bằng nhau.
+</Hint>
+
+<Solution>
+**a)** $3 \cdot 12 = 36$ và $4 \cdot 9 = 36$. Hai tích bằng nhau nên $\dfrac{3}{4} = \dfrac{9}{12}$.
+
+**b)** $(-2) \cdot (-10) = 20$ và $5 \cdot 4 = 20$. Hai tích bằng nhau nên $\dfrac{-2}{5} = \dfrac{4}{-10}$.
+
+**c)** $2 \cdot 4 = 8$ và $3 \cdot 3 = 9$. Vì $8 \neq 9$ nên $\dfrac{2}{3} \neq \dfrac{3}{4}$.
+</Solution>
+</Exercise>
+
+<Exercise title="Bài 3 · Trung bình">
+Điền số thích hợp vào ô trống.
+
+**a)** $\dfrac{2}{5} = \dfrac{\square}{20}$  **b)** $\dfrac{-3}{4} = \dfrac{9}{\square}$  **c)** $\dfrac{15}{-25} = \dfrac{\square}{5}$
+
+<Hint>
+So sánh hai mẫu (hoặc hai tử) để biết phân số đã được **nhân** hay **chia** cho số nào, rồi làm y như vậy với phần còn lại.
+</Hint>
+
+<Solution>
+**a)**
+- Mẫu: $5 \to 20$, tức là nhân với $20 : 5 = 4$.
+- Tử cũng nhân với $4$: $2 \cdot 4 = 8$.
+- Vậy $\dfrac{2}{5} = \dfrac{8}{20}$.
+
+**b)**
+- Tử: $-3 \to 9$, tức là nhân với $9 : (-3) = -3$.
+- Mẫu cũng nhân với $-3$: $4 \cdot (-3) = -12$.
+- Vậy $\dfrac{-3}{4} = \dfrac{9}{-12}$.
+
+**c)**
+- Mẫu: $-25 \to 5$, tức là chia cho $(-25) : 5 = -5$.
+- Tử cũng chia cho $-5$: $15 : (-5) = -3$.
+- Vậy $\dfrac{15}{-25} = \dfrac{-3}{5}$.
+
+*Thử lại câu c):* $15 \cdot 5 = 75$ và $(-25) \cdot (-3) = 75$. Đúng.
+</Solution>
+</Exercise>
+
+<Exercise title="Bài 4 · Trung bình">
+**a)** Rút gọn về phân số tối giản: $\dfrac{14}{21}$ và $\dfrac{60}{-84}$.
+
+**b)** Lớp 6A có $40$ học sinh, trong đó có $24$ học sinh nữ. Số học sinh nữ chiếm bao nhiêu phần số học sinh cả lớp? Viết kết quả dưới dạng phân số tối giản.
+
+<Hint>
+Câu a: tìm ƯCLN của tử và mẫu (bỏ dấu âm khi tìm), rồi chia cả tử và mẫu cho ƯCLN. Nhớ đưa phân số về mẫu dương.
+
+Câu b: "chiếm bao nhiêu phần" nghĩa là lập phân số có **tử** là số học sinh nữ, **mẫu** là số học sinh cả lớp.
+</Hint>
+
+<Solution>
+**a)** Với $\dfrac{14}{21}$:
+- $\text{ƯCLN}(14, 21) = 7$.
+- $\dfrac{14}{21} = \dfrac{14 : 7}{21 : 7} = \dfrac{2}{3}$.
+
+Với $\dfrac{60}{-84}$:
+- **Bước 1.** Tìm ƯCLN: $60 = 2^2 \cdot 3 \cdot 5$ và $84 = 2^2 \cdot 3 \cdot 7$, nên $\text{ƯCLN}(60, 84) = 2^2 \cdot 3 = 12$.
+- **Bước 2.** Chia cả tử và mẫu cho $12$: $\dfrac{60}{-84} = \dfrac{60 : 12}{(-84) : 12} = \dfrac{5}{-7}$.
+- **Bước 3.** Đưa về mẫu dương: $\dfrac{5}{-7} = \dfrac{-5}{7}$.
+
+**b)**
+- **Bước 1.** Lập phân số: số học sinh nữ chiếm $\dfrac{24}{40}$ số học sinh cả lớp.
+- **Bước 2.** $\text{ƯCLN}(24, 40) = 8$, nên $\dfrac{24}{40} = \dfrac{24 : 8}{40 : 8} = \dfrac{3}{5}$.
+
+Vậy số học sinh nữ chiếm $\dfrac{3}{5}$ số học sinh cả lớp.
+</Solution>
+</Exercise>
+
+<Exercise title="Bài 5 · Khó">
+Tìm các số nguyên $x$ và $y$, biết:
+
+$$
+\frac{-2}{3} = \frac{x}{12} = \frac{10}{y}
+$$
+
+<Hint>
+Tách thành **hai** đẳng thức riêng: $\dfrac{-2}{3} = \dfrac{x}{12}$ để tìm $x$, và $\dfrac{-2}{3} = \dfrac{10}{y}$ để tìm $y$. Mỗi đẳng thức dùng nhân chéo.
+</Hint>
+
+<Solution>
+**Tìm $x$** từ $\dfrac{-2}{3} = \dfrac{x}{12}$:
+- **Bước 1.** Nhân chéo: $(-2) \cdot 12 = 3 \cdot x$.
+- **Bước 2.** Tính vế trái: $-24 = 3x$.
+- **Bước 3.** $x = (-24) : 3 = -8$.
+
+**Tìm $y$** từ $\dfrac{-2}{3} = \dfrac{10}{y}$:
+- **Bước 1.** Nhân chéo: $(-2) \cdot y = 3 \cdot 10$.
+- **Bước 2.** Tính vế phải: $-2y = 30$.
+- **Bước 3.** $y = 30 : (-2) = -15$.
+
+**Thử lại:** $\dfrac{-8}{12}$ rút gọn cho $4$ được $\dfrac{-2}{3}$. $\dfrac{10}{-15}$ rút gọn cho $5$ được $\dfrac{2}{-3} = \dfrac{-2}{3}$. Đúng.
+
+Vậy $x = -8$ và $y = -15$.
+</Solution>
+</Exercise>
+
+## 6. Kiểm tra nhanh
+
+<Quiz title="Kiểm tra nhanh" questions={[
+  {
+    question: "Cách viết nào sau đây là **phân số**?",
+    options: [String.raw`$\dfrac{3}{0}$`, String.raw`$\dfrac{0}{-3}$`, String.raw`$\dfrac{2{,}5}{7}$`, String.raw`$\dfrac{-1}{0}$`],
+    answer: 1,
+    explanation: String.raw`$\dfrac{0}{-3}$ có tử $0$ và mẫu $-3$ đều là số nguyên, mẫu khác $0$. Hai cách viết có mẫu $0$ không phải phân số; $\dfrac{2{,}5}{7}$ có tử không phải số nguyên.`,
+  },
+  {
+    question: String.raw`Phân số nào **bằng** $\dfrac{3}{7}$?`,
+    options: [String.raw`$\dfrac{6}{14}$`, String.raw`$\dfrac{3}{14}$`, String.raw`$\dfrac{7}{3}$`, String.raw`$\dfrac{4}{8}$`],
+    answer: 0,
+    explanation: String.raw`Nhân cả tử và mẫu của $\dfrac{3}{7}$ với $2$ được $\dfrac{6}{14}$. Còn $\dfrac{4}{8}$ là bẫy "cộng $1$ vào tử và mẫu": $3 \cdot 8 = 24 \neq 28 = 7 \cdot 4$.`,
+  },
+  {
+    question: String.raw`Phân số $\dfrac{4}{-9}$ viết dưới dạng phân số có mẫu dương là:`,
+    options: [String.raw`$\dfrac{4}{9}$`, String.raw`$\dfrac{-4}{9}$`, String.raw`$\dfrac{-9}{4}$`, String.raw`$\dfrac{9}{-4}$`],
+    answer: 1,
+    explanation: String.raw`Nhân cả tử và mẫu với $-1$: $\dfrac{4}{-9} = \dfrac{4 \cdot (-1)}{(-9) \cdot (-1)} = \dfrac{-4}{9}$. Chỉ bỏ dấu ở mẫu mà không đổi dấu tử là sai.`,
+  },
+  {
+    question: String.raw`Rút gọn $\dfrac{30}{-45}$ về phân số **tối giản** có mẫu dương, ta được:`,
+    options: [String.raw`$\dfrac{-6}{9}$`, String.raw`$\dfrac{2}{3}$`, String.raw`$\dfrac{-2}{3}$`, String.raw`$\dfrac{-10}{15}$`],
+    answer: 2,
+    explanation: String.raw`$\text{ƯCLN}(30, 45) = 15$, nên $\dfrac{30}{-45} = \dfrac{2}{-3} = \dfrac{-2}{3}$. Hai phân số $\dfrac{-6}{9}$ và $\dfrac{-10}{15}$ cũng bằng nó nhưng **chưa tối giản**.`,
+  },
+  {
+    question: String.raw`Tìm số nguyên $x$, biết $\dfrac{x}{8} = \dfrac{-3}{4}$.`,
+    options: ["$x = -6$", "$x = 6$", "$x = -24$", "$x = -3$"],
+    answer: 0,
+    explanation: String.raw`Nhân chéo: $4x = 8 \cdot (-3) = -24$, nên $x = (-24) : 4 = -6$. Đáp án $-24$ là quên bước chia cho $4$.`,
+  },
+]} />
+
+## Ghi nhớ
+
+- Phân số $\dfrac{a}{b}$ với $a, b \in \mathbb{Z}$, $b \neq 0$. Tử có thể bằng $0$, **mẫu thì không**.
+- $a : b = \dfrac{a}{b}$, và mọi số nguyên $a = \dfrac{a}{1}$.
+- $\dfrac{a}{b} = \dfrac{c}{d}$ khi $a \cdot d = b \cdot c$ (nhân chéo).
+- Nhân hoặc chia **cả tử và mẫu** cho cùng một số (khác $0$) thì phân số không đổi. Cộng hoặc trừ thì **không** được.
+- Rút gọn về tối giản: chia cả tử và mẫu cho ƯCLN của chúng, rồi đưa về mẫu dương.
