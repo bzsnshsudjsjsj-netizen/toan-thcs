@@ -183,6 +183,9 @@ Chỉ được chia **cả tử và cả mẫu** cho cùng một số.
 
 ## 5. Luyện tập
 
+Lưu ý: trong phần luyện tập và kiểm tra có thể có đề **không có đáp án** hoặc **thiếu dữ kiện**.
+Gặp đề như vậy, em hãy chỉ ra chỗ có vấn đề, đừng cố ép ra một con số.
+
 <Exercise title="Bài 1 · Dễ">
 Viết các phép chia sau dưới dạng phân số và chỉ ra tử số, mẫu số.
 
@@ -224,7 +227,7 @@ Nhân chéo: tử phân số này nhân với mẫu phân số kia. Hai tích b�
 <Exercise title="Bài 3 · Trung bình">
 Điền số thích hợp vào ô trống.
 
-**a)** $\dfrac{2}{5} = \dfrac{\square}{20}$  **b)** $\dfrac{-3}{4} = \dfrac{9}{\square}$  **c)** $\dfrac{15}{-25} = \dfrac{\square}{5}$
+**a)** $\dfrac{2}{5} = \dfrac{\square}{20}$  **b)** $\dfrac{-3}{4} = \dfrac{9}{\square}$  **c)** $\dfrac{15}{-25} = \dfrac{\square}{5}$  **d)** $\dfrac{0}{7} = \dfrac{3}{\square}$
 
 <Hint>
 So sánh hai mẫu (hoặc hai tử) để biết phân số đã được **nhân** hay **chia** cho số nào, rồi làm y như vậy với phần còn lại.
@@ -247,6 +250,18 @@ So sánh hai mẫu (hoặc hai tử) để biết phân số đã được **nh�
 - Vậy $\dfrac{15}{-25} = \dfrac{-3}{5}$.
 
 *Thử lại câu c):* $15 \cdot 5 = 75$ và $(-25) \cdot (-3) = 75$. Đúng.
+
+**d)**
+- Thử cách cũ: tử $0 \to 3$. Nhưng $0$ nhân với số nào cũng bằng $0$, không thể ra $3$. Cách so sánh tử **không dùng được**.
+- Dùng nhân chéo: cần $0 \cdot \square = 7 \cdot 3 = 21$.
+- Vế trái $0 \cdot \square$ luôn bằng $0$, mà $0 \neq 21$. Vậy **không có số nào** điền được vào ô trống.
+
+<Trap>
+Câu d) **không có đáp án**. Lí do dễ thấy: $\dfrac{0}{7} = 0$, còn $\dfrac{3}{\square}$ có tử khác $0$ nên luôn khác $0$.
+Điền $\square = 0$ cũng sai, vì mẫu số không được bằng $0$.
+
+Kết luận đúng là: "Không có số nào thoả mãn." Gặp ô trống không điền được, em đừng bịa ra một số cho đủ.
+</Trap>
 </Solution>
 </Exercise>
 
@@ -323,10 +338,11 @@ Vậy $x = -8$ và $y = -15$.
     explanation: String.raw`Nhân cả tử và mẫu của $\dfrac{3}{7}$ với $2$ được $\dfrac{6}{14}$. Còn $\dfrac{4}{8}$ là bẫy "cộng $1$ vào tử và mẫu": $3 \cdot 8 = 24 \neq 28 = 7 \cdot 4$.`,
   },
   {
-    question: String.raw`Phân số $\dfrac{4}{-9}$ viết dưới dạng phân số có mẫu dương là:`,
-    options: [String.raw`$\dfrac{4}{9}$`, String.raw`$\dfrac{-4}{9}$`, String.raw`$\dfrac{-9}{4}$`, String.raw`$\dfrac{9}{-4}$`],
-    answer: 1,
-    explanation: String.raw`Nhân cả tử và mẫu với $-1$: $\dfrac{4}{-9} = \dfrac{4 \cdot (-1)}{(-9) \cdot (-1)} = \dfrac{-4}{9}$. Chỉ bỏ dấu ở mẫu mà không đổi dấu tử là sai.`,
+    question: String.raw`Tìm số nguyên $x$, biết $\dfrac{3}{x} = \dfrac{0}{5}$.`,
+    options: ["$x = 0$", "$x = 5$", "$x = 15$", "Không có số nguyên $x$ nào"],
+    answer: 3,
+    trap: true,
+    explanation: String.raw`$\dfrac{0}{5} = 0$, còn $\dfrac{3}{x}$ có tử $3 \neq 0$ nên luôn khác $0$. Nhân chéo cũng cho $3 \cdot 5 = x \cdot 0$, tức $15 = 0$: vô lí. Chọn $x = 0$ còn sai thêm một lỗi nữa: mẫu số không được bằng $0$.`,
   },
   {
     question: String.raw`Rút gọn $\dfrac{30}{-45}$ về phân số **tối giản** có mẫu dương, ta được:`,
@@ -336,7 +352,7 @@ Vậy $x = -8$ và $y = -15$.
   },
   {
     question: String.raw`Tìm số nguyên $x$, biết $\dfrac{x}{8} = \dfrac{-3}{4}$.`,
-    options: ["$x = -6$", "$x = 6$", "$x = -24$", "$x = -3$"],
+    options: ["$x = -6$", "$x = 6$", "$x = -24$", "Không có số nguyên $x$ nào"],
     answer: 0,
     explanation: String.raw`Nhân chéo: $4x = 8 \cdot (-3) = -24$, nên $x = (-24) : 4 = -6$. Đáp án $-24$ là quên bước chia cho $4$.`,
   },

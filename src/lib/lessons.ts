@@ -30,6 +30,15 @@ export async function getLessons(): Promise<Lesson[]> {
       if (/^\s*\$\$.+\$\$\s*$/.test(line))
         errors.push(`${l.id} dòng ${i + 1} (tính từ sau frontmatter): công thức khối $$...$$ phải tách thành 3 dòng: "$$" / công thức / "$$"`);
     });
+    // <Trap> phải nằm trong <Solution>, nếu không bẫy lộ ra trước khi học sinh làm bài
+    let inSolution = 0;
+    (l.body ?? '').split('\n').forEach((line, i) => {
+      for (const m of line.matchAll(/<(\/?)(Solution|Trap)\b/g)) {
+        if (m[2] === 'Solution') inSolution += m[1] ? -1 : 1;
+        else if (!m[1] && inSolution <= 0)
+          errors.push(`${l.id} dòng ${i + 1} (tính từ sau frontmatter): <Trap> phải đặt bên trong <Solution> (không thì lộ bẫy)`);
+      }
+    });
     const s = slugOf(l);
     if (bySlug.has(s)) errors.push(`Trùng slug "${s}": ${bySlug.get(s)!.id} và ${l.id}`);
     bySlug.set(s, l);

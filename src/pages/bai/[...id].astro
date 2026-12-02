@@ -12,6 +12,7 @@ import Solution from '../../components/Solution.astro';
 import Hint from '../../components/Hint.astro';
 import Warning from '../../components/Warning.astro';
 import Quiz from '../../components/Quiz.astro';
+import Trap from '../../components/Trap.astro';
 import { getLessons, getLessonBySlug, urlOf, type Lesson } from '../../lib/lessons';
 import { TOPIC_LABEL } from '../../lib/labels';
 
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
 const { lesson } = Astro.props as { lesson: Lesson };
 const { Content } = await render(lesson);
 const prereqs = await Promise.all(lesson.data.prerequisites.map(getLessonBySlug));
-const components = { Definition, Theorem, Example, Exercise, Solution, Hint, Warning, Quiz };
+const components = { Definition, Theorem, Example, Exercise, Solution, Hint, Warning, Quiz, Trap };
 ---
 <BaseLayout title={lesson.data.title} description={lesson.data.summary}>
   <article data-pagefind-body>

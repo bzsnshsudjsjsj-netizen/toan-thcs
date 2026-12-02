@@ -13,7 +13,11 @@
 import QuizIsland, { type QuizItem } from './QuizIsland';
 import { renderInlineMath } from '../lib/inlineMath';
 
-interface Question { question: string; options: string[]; answer: number; explanation?: string }
+interface Question {
+  question: string; options: string[]; answer: number; explanation?: string;
+  /** Câu bẫy đề: chỉ lộ nhãn "Bẫy đề" SAU khi học sinh đã trả lời. */
+  trap?: boolean;
+}
 interface Props { title?: string; questions: Question[] }
 const { title = 'Trắc nghiệm', questions } = Astro.props;
 
@@ -34,6 +38,7 @@ const items: QuizItem[] = questions.map((q) => ({
   opts: q.options.map(renderInlineMath),
   ans: q.answer,
   exp: q.explanation ? renderInlineMath(q.explanation) : '',
+  trap: q.trap === true,
 }));
 ---
 <section class="not-prose my-6 rounded-lg border-l-4 border-violet-500 bg-violet-50 p-4 dark:bg-violet-950/40" data-callout="quiz">

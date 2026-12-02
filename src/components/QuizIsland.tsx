@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 
 /** Dữ liệu đã render sẵn HTML (KaTeX) lúc build. */
-export interface QuizItem { q: string; opts: string[]; ans: number; exp: string }
+export interface QuizItem { q: string; opts: string[]; ans: number; exp: string; trap?: boolean }
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
@@ -75,6 +75,11 @@ export default function QuizIsland({ title, items }: { title: string; items: Qui
                   <p class={`font-semibold ${right ? 'text-emerald-800 dark:text-emerald-200' : 'text-rose-800 dark:text-rose-200'}`}>
                     {right ? 'Chính xác!' : `Chưa đúng. Đáp án là ${letter(it.ans)}.`}
                   </p>
+                  {it.trap && (
+                    <p class="mt-1 inline-block rounded bg-orange-100 px-1.5 py-0.5 text-xs font-bold text-orange-800 dark:bg-orange-900/50 dark:text-orange-200">
+                      🕵️ Câu bẫy đề
+                    </p>
+                  )}
                   {it.exp && <p class="mt-1 leading-relaxed" dangerouslySetInnerHTML={{ __html: it.exp }} />}
                 </div>
               )}

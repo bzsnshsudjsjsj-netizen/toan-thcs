@@ -28,7 +28,7 @@ Frontmatter bắt buộc:
 
 ## Thành phần MDX dùng trong bài
 <Definition>, <Theorem>, <Example>, <Exercise> (có <Solution> ẩn/hiện),
-<Hint>, <Warning> (lỗi sai thường gặp), <Quiz>
+<Hint>, <Warning> (lỗi sai thường gặp), <Quiz>, <Trap> (giải thích bẫy đề, chỉ đặt trong <Solution>)
 
 ## Quy tắc nội dung
 - Mọi công thức viết bằng LaTeX: $...$ inline, $$...$$ khối.
@@ -49,6 +49,16 @@ Bài mới copy khung từ bài mẫu, giữ đúng thứ tự:
 5. `## Kiểm tra nhanh`: `<Quiz>` 5 câu. Phương án nhiễu lấy từ lỗi sai thật
    (cộng vào tử và mẫu, quên đổi dấu, chưa tối giản…), giải thích nêu rõ cái bẫy.
 6. `## Ghi nhớ`: tóm tắt 4–6 gạch đầu dòng.
+
+**Bẫy đề (bắt buộc, giấu kín):** mỗi bài có ít nhất 1 bẫy đề trong Luyện tập và 1 câu bẫy trong Quiz.
+- Loại bẫy: vô nghiệm, thiếu dữ kiện, nhiều đáp án, dữ kiện mâu thuẫn, điều kiện vô lí (mẫu bằng 0…).
+- Giấu: là một câu nhỏ lẫn trong bài thường (vd Bài 3 câu d), tiêu đề/mức độ y như bài thường.
+  Giải thích bằng `<Trap>` đặt TRONG `<Solution>` (build chặn nếu đặt ngoài). Quiz: `trap: true`,
+  nhãn "Câu bẫy đề" chỉ hiện sau khi trả lời.
+- Phương án "Không có … nào / Không đủ dữ kiện" phải xuất hiện cả ở câu thường (làm phương án nhiễu),
+  không thì chính nó tố cáo câu bẫy.
+- Đầu `## Luyện tập` giữ câu nhắc chung "có thể có đề không có đáp án hoặc thiếu dữ kiện".
+- Kiểm tra bằng máy: bài thường có ĐÚNG MỘT đáp án, bài bẫy đúng là có vấn đề (vd quét nghiệm ra rỗng).
 Mọi đáp số phải kiểm tra lại bằng máy (Python `fractions`) trước khi commit.
 
 ## Quy tắc code
