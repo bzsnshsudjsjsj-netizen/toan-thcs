@@ -54,7 +54,7 @@ Mọi đáp số phải kiểm tra lại bằng máy (Python `fractions`) trư�
 ## Quy tắc code
 - Component đặt trong src/components/, mỗi component một file.
 - Mobile-first, kiểm tra ở chiều rộng 375px.
-- Trước khi kết thúc mỗi task: chạy `npm run build`, build phải không lỗi.
+- Trước khi kết thúc mỗi task: chạy `npm test` và `npm run build`, cả hai phải không lỗi.
 - Commit sau mỗi tính năng, message tiếng Việt ngắn gọn.
 
 ## Ghi chú kỹ thuật (đã cài đặt)
@@ -85,6 +85,11 @@ Mọi đáp số phải kiểm tra lại bằng máy (Python `fractions`) trư�
   coi là công thức dòng; `getLessons()` sẽ làm build vỡ nếu gặp.
 - Không đặt chữ tiếng Việt có dấu trong `\text{}`: KaTeX không có số đo cho ký tự đó (cảnh báo khi build). Viết chữ ra ngoài công thức.
 - Không đặt `not-prose` lên khung bao nội dung MDX: nó tắt định dạng list/bảng của MỌI phần tử con, kể cả khi con có lại `prose`.
+- Lộ trình `/lo-trinh`: thuật toán ở `src/lib/roadmap.ts` (hàm thuần, không import Astro).
+  Bài đích = mọi bài cùng lớp + chủ đề; gom đệ quy toàn bộ prerequisites (kể cả khác lớp/chủ đề);
+  sắp tô-pô, hoà thì ưu tiên lớp → chủ đề → order. Lựa chọn lưu trên URL `?lop=7&chu-de=dai-so`.
+  → `prerequisites` khai báo cẩn thận: nó quyết định lộ trình. Vòng lặp prerequisites làm build vỡ.
+- Test: `npm test` (node:test + strip-types, file `tests/**/*.test.mts`). Sửa roadmap.ts thì chạy lại.
 - Tiến độ: localStorage key `toan-thcs:done` (mảng id bài).
 - Pagefind chỉ index `[data-pagefind-body]` (thân bài học); tìm kiếm chỉ chạy trên bản build, không chạy ở `astro dev`.
 - Sáng/tối: class `.dark` trên `<html>` (Tailwind `@custom-variant dark` trong global.css).

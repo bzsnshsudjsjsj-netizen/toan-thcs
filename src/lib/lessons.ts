@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { findCycle, type RoadmapLesson } from './roadmap';
 
 export type Lesson = CollectionEntry<'lessons'>;
 
@@ -37,6 +38,10 @@ export async function getLessons(): Promise<Lesson[]> {
     for (const p of l.data.prerequisites)
       if (!bySlug.has(p)) errors.push(`${l.id}: prerequisite "${p}" không tồn tại`);
 
+  // Vòng lặp tiên quyết (A cần B, B cần A) làm lộ trình không xếp được thứ tự
+  const cycle = findCycle(all.map((l) => ({ slug: slugOf(l), prerequisites: l.data.prerequisites })));
+  if (cycle) errors.push(`prerequisites bị vòng lặp: ${cycle.join(' → ')}`);
+
   if (errors.length) throw new Error('Lỗi nội dung bài học:\n- ' + errors.join('\n- '));
 
   return all.sort((a, b) => a.data.grade - b.data.grade || a.data.order - b.data.order);
@@ -45,3 +50,17 @@ export async function getLessons(): Promise<Lesson[]> {
 export async function getLessonBySlug(slug: string) {
   return (await getLessons()).find((l) => slugOf(l) === slug);
 }
+
+/** Dữ liệu gọn cho trang lộ trình (nhúng vào HTML, không kèm nội dung bài). */
+export const toRoadmapLesson = (l: Lesson): RoadmapLesson => ({
+  id: l.id,
+  slug: slugOf(l),
+  title: l.data.title,
+  grade: l.data.grade,
+  topic: l.data.topic,
+  level: l.data.level,
+  order: l.data.order,
+  prerequisites: l.data.prerequisites,
+  url: urlOf(l),
+  summary: l.data.summary,
+});

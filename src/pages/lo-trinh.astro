@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Roadmap from '../components/Roadmap';
+import { getLessons, toRoadmapLesson } from '../lib/lessons';
+const lessons = (await getLessons()).map(toRoadmapLesson);
+---
+<BaseLayout title="Lộ trình học lại" description="Chọn lớp và chủ đề đang yếu, nhận lộ trình học lại từ kiến thức gốc.">
+  <h1 class="text-2xl font-bold">Lộ trình học lại</h1>
+  <p class="mt-2 mb-6 text-slate-600 dark:text-slate-400">
+    Hổng kiến thức ở đâu thì vá từ đó. Em chọn lớp và chủ đề đang yếu, web sẽ xếp các bài theo đúng thứ tự: bài nào cần cho bài sau thì học trước.
+  </p>
+  <Roadmap client:load lessons={lessons} />
+</BaseLayout>
